@@ -1,0 +1,5 @@
+path: C:\Users\AZ\Desktop\uae_plates\uae_plate_dataset
+train: images/train
+val:   images/val
+nc: 1
+names: ['plate']

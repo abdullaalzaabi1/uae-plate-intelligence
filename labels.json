@@ -1,0 +1,15 @@
+{
+  "classes": [
+    "abu_dhabi",
+    "dubai"
+  ],
+  "class_to_idx": {
+    "abu_dhabi": 0,
+    "dubai": 1
+  },
+  "idx_to_class": {
+    "0": "abu_dhabi",
+    "1": "dubai"
+  },
+  "mode": "2class"
+}

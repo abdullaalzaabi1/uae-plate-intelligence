@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(py -3.11 -c \"import easyocr; print\\('easyocr ok'\\)\")",
+      "Bash(py -3.11 train_model.py)",
+      "Bash(py -3.11 -c ' *)",
+      "Bash(py -3.11 -u train_model.py)",
+      "PowerShell(Get-WmiObject Win32_VideoController)",
+      "Bash(nvidia-smi)",
+      "Bash(py -3.11 -c \"import torch; print\\('torch version:', torch.__version__\\); print\\('CUDA available:', torch.cuda.is_available\\(\\)\\); print\\('CUDA version:', torch.version.cuda\\)\")",
+      "Bash(py -3.11 -c \"import torch; print\\(torch.__version__\\); print\\(torch.cuda.is_available\\(\\)\\)\")"
+    ]
+  }
+}

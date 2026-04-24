@@ -1,0 +1,61 @@
+version: '3.8'
+
+services:
+
+  # ── RabbitMQ ────────────────────────────────────────────────────────
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: uae_rabbitmq
+    ports:
+      - "5672:5672"       # AMQP port (for app and worker)
+      - "15672:15672"     # Management UI → open localhost:15672 (guest/guest)
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # ── Streamlit App ────────────────────────────────────────────────────
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: uae_app
+    ports:
+      - "8501:8501"       # Open localhost:8501 in browser
+    volumes:
+      # Mount your UAE_PLATES folder so Docker can read the model and data
+      - C:\Users\AZ\Desktop\uae_plates:/data
+    environment:
+      - BASE_DIR=/data
+      - RABBITMQ_HOST=rabbitmq
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # ── Worker ──────────────────────────────────────────────────────────
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.worker
+    container_name: uae_worker
+    volumes:
+      # Same mount — worker needs model and uploads folder
+      - C:\Users\AZ\Desktop\uae_plates:/data
+    environment:
+      - BASE_DIR=/data
+      - RABBITMQ_HOST=rabbitmq
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  rabbitmq_data:

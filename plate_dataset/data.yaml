@@ -1,0 +1,12 @@
+names:
+- LicensePlate
+nc: 1
+roboflow:
+  license: CC BY 4.0
+  project: license-plate-detection-wienp
+  url: https://universe.roboflow.com/haeun-kim-ri91b/license-plate-detection-wienp/dataset/1
+  version: 1
+  workspace: haeun-kim-ri91b
+test: ../test/images
+train: ../train/images
+val: ../valid/images
